@@ -17,7 +17,7 @@ Images: `ghcr.io/pingpongshow/marquee` and `ghcr.io/pingpongshow/marquee-soundpr
 4. For music analysis, add **Marquee-Soundprint** the same way, with the same **Music** folder.
 5. Open the WebUI (`http://<server>:32500`), create the admin account, add your libraries and enter a free TMDB API key under **Settings → Metadata**.
 
-**GPU:** for NVIDIA transcoding and analysis, install the *Nvidia Driver* plugin and keep `--runtime=nvidia` in Extra Parameters. Without an NVIDIA GPU, remove it. For Intel Quick Sync, add the `/dev/dri` device (see the template's notes).
+**GPU:** for NVIDIA transcoding and analysis, install the *Nvidia Driver* plugin and keep `--runtime=nvidia` in Extra Parameters. Without an NVIDIA GPU, remove it. For Intel Quick Sync, add `--device=/dev/dri` to Extra Parameters, together with `--group-add=` and the id from `stat -c %g /dev/dri/renderD128`.
 
 **Updates:** Unraid shows "update available" when a new Marquee release is published.
 
